@@ -11,7 +11,11 @@ plugins {
 kotlin {
     android {
         minSdk = 21
-        compileSdk = 37
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         buildToolsVersion = "37.0.0"
         namespace = "com.kyant.backdrop"
         compilerOptions {
@@ -81,7 +85,7 @@ mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
 
-    coordinates("io.github.kyant0", "backdrop", "2.0.1")
+    coordinates("io.github.kyant0", "backdrop", "2.0.2")
 
     pom {
         name.set("Backdrop")

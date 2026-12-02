@@ -11,7 +11,11 @@ plugins {
 kotlin {
     android {
         minSdk = 21
-        compileSdk = 37
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 2
+            }
+        }
         buildToolsVersion = "37.0.0"
         namespace = "com.kyant.backdrop.catalog.common"
         androidResources.enable = true
@@ -67,9 +71,6 @@ kotlin {
 
         val desktopMain = getByName("desktopMain") {
             dependsOn(skikoMain)
-            dependencies {
-                implementation(compose.desktop.currentOs)
-            }
         }
 
         val macosArm64Main = getByName("macosArm64Main") {

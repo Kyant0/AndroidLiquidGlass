@@ -5,12 +5,16 @@ plugins {
 
 android {
     namespace = "com.kyant.backdrop.catalog"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.kyant.backdrop.catalog"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"
