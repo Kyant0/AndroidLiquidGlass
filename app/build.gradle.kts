@@ -95,12 +95,6 @@ kotlin {
             dependsOn(skikoMain)
         }
     }
-
-    compilerOptions {
-        freeCompilerArgs.addAll(
-            "-Xlambdas=class"
-        )
-    }
 }
 
 compose.desktop {
